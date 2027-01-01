@@ -21,7 +21,7 @@
     },
     "require-dev": {
         "friendsofphp/php-cs-fixer": "^3.89",
-        "phpunit/phpunit": "^11.5",
+        "phpunit/phpunit": "^13.4",
         "phpstan/phpstan": "^2.1"
     },
     "autoload": {
@@ -43,6 +43,7 @@
         "format": "php-cs-fixer fix",
         "analyse-ci": "phpstan analyse --error-format=github",
         "analyse": "phpstan analyse --error-format=raw | sed -E 's/:([0-9]+):/:\\1 /'",
-        "test": "php -d xdebug.mode=coverage vendor/bin/phpunit"
+        "test-cover": "php -d xdebug.mode=coverage vendor/bin/phpunit",
+		"test": "phpunit --no-coverage"
     }
 }
